@@ -33,14 +33,17 @@
 1. Run the files in `code/` in numbered order (or open the notebook in Colab).
 2. For the dashboard: copy `dashboard/.env.example` to `dashboard/.env` and fill in your credentials.
 
+## Code
+
+`code/` holds the SQL scripts, numbered in execution order: `00_build_all.sql` (one-shot build of `01`–`03`), `01_schema.sql`, `02_objects.sql`, `03_seed_data.sql`, `04_security.sql`, `05_tests.sql`, and `07_analytics.sql` (analytical views Q1–Q8 that feed the dashboard).
+
 ## Reference Material
 
-`reference/` holds the teammate-uploaded Enviro Flow Surcharge Compliance Database build (MySQL 8), organized by type:
+`reference/` holds supporting material from the teammate-uploaded Enviro Flow Surcharge Compliance Database build (MySQL 8):
 
 | Folder | Contents |
 | --- | --- |
-| `reference/sql/` | `00_build_all.sql` (one-shot build) and `01`–`05` scripts: schema, objects, seed data, security, tests |
-| `reference/scripts/` | `06_security_tests.sh` (role permission tests), `make_seed.py` (regenerates `../sql/03_seed_data.sql`), `make_eer.py` (renders the EER diagram via Graphviz) |
+| `reference/scripts/` | `06_security_tests.sh` (role permission tests), `make_seed.py` (generates `03_seed_data.sql`), `make_eer.py` (renders the EER diagram via Graphviz) |
 | `reference/design/` | `DESIGN.md`, `EER_diagram.png`, `EER_diagram.svg` |
 | `reference/results/` | Test, security-grant and seed-consistency outputs |
 | `reference/docs/` | Original project README |
