@@ -37,6 +37,10 @@
 
 `code/` holds the SQL scripts, numbered in execution order: `00_build_all.sql` (one-shot build of `01`–`03`), `01_schema.sql`, `02_objects.sql`, `03_seed_data.sql`, `04_security.sql`, `05_tests.sql`, and `07_analytics.sql` (analytical views Q1–Q8 that feed the dashboard).
 
+## Dashboard
+
+`dashboard/Enviroflow_Dashboard.ipynb` connects to the `enviroflow` database as the read-only `ef_dashboard` user, charts the Q1–Q8 views from `code/07_analytics.sql`, and builds the HTML dashboard. Credentials come from Colab Secrets or environment variables (`DB_HOST`, `DB_USER`, `DB_PASSWORD`). See `dashboard/.env.example`.
+
 ## Reference Material
 
 `reference/` holds supporting material from the teammate-uploaded Enviro Flow Surcharge Compliance Database build (MySQL 8):
