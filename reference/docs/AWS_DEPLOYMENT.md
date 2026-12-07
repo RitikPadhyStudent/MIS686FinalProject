@@ -6,7 +6,7 @@ Follow the professor's **AWS RDS (MySQL) Setup checklist** (Steps 1–6) and use
 
 - **Engine version: choose MySQL 8.0.x, with parameter group family `mysql8.0`.** The checklist allows either 8.0 or 8.4, as long as the family matches the engine. Our scripts were tested end to end on MySQL 8.0, so 8.0 is the safe choice. They should also run on 8.4, but that hasn't been tested.
 - **Step 2:** `log_bin_trust_function_creators = 1` is required for our 2 functions, 3 procedures and 6 triggers. Make sure the group is attached in Step 3 under *Additional configuration*. If you skip it, the build stops with *Error 1419 … binary logging is enabled*.
-- **Step 4:** the checklist opens port 3306 to `0.0.0.0/0` for the class project. That also lets QuickSight reach the database, so no extra rule is needed for the dashboard.
+- **Step 4:** the checklist opens port 3306 to `0.0.0.0/0` for the class project. That also lets the Colab dashboard reach the database, so no extra rule is needed.
 - **Passwords:** the `admin` password and the 4 passwords printed by `04_security.sql` are shared privately within the team only. Never put them in the report, slides, GitHub or screenshots (crop them out).
 
 **Screenshots for the report:** the database status *Available*, the parameter group showing `log_bin_trust_function_creators = 1`, and the successful Workbench connection.
@@ -26,41 +26,15 @@ Run 05 last, or on a separate copy. It adds TEST rows (the analytics views exclu
 
 **Screenshots:** the Workbench connection to RDS; the schema tree showing tables, views and procedures; the test summary.
 
-## 3. Amazon QuickSight dashboard
+## 3. Dashboard (Google Colab)
 
-1. Open **QuickSight** in the **same region** as the database and sign up if needed. Standard edition is enough for a public RDS instance.
-2. **Network access:** the checklist's inbound rule (`0.0.0.0/0` on port 3306) already lets QuickSight connect. If the team restricts that rule later, add the QuickSight IP range for your region instead (listed in the AWS QuickSight docs).
-3. QuickSight → **Datasets → New dataset → MySQL** (or RDS):
-   - Server = the `term-project-db` endpoint, Port = 3306, Database = `enviroflow`
-   - Username = **`ef_dashboard`**, Password = the one printed by `04_security.sql`
-   - This login is **read-only and can only see the `v_dash_*` views**. The brief requires this (a restricted account).
-4. Add one dataset per view:
+The dashboard is the Colab notebook in `dashboard/Enviroflow_Dashboard.ipynb`. It connects as the read-only `ef_dashboard` user and reads the `v_dash_*` views.
 
-| View | Question | Suggested visual |
-| --- | --- | --- |
-| `v_dash_kpis` | Headline numbers | KPI tiles: 2025 surcharge vs 2024, overdue statements, on-time %, QA rejection % |
-| `v_dash_client_annual` | Q1 surcharge by client and year | Clustered bar, client × year |
-| `v_dash_pollutant_share` | Q2 BOD vs TSS by industry | 100% stacked bar |
-| `v_dash_bod_trend` | Q3 BOD trend | Line chart, rolling 3-month BOD by month (filter to 3–4 facilities) |
-| `v_dash_sampling_compliance` | Q4 sampling compliance | Table or horizontal bar of compliance % (2025) |
-| `v_dash_lab_quality` | Q5 lab rejection rate | Bar chart |
-| `v_dash_lab_turnaround` | Q6 lab speed | Table (avg, 90th percentile, max days) |
-| `v_dash_statement_timeliness` | Q7 on-time statements | Bar by year and timeliness, plus a table of overdue items |
-| `v_dash_rate_change_impact` | Q8 cost of rate increases | Bar chart of rate_change_cost_usd by client |
+1. Open the notebook in Colab.
+2. Add three Colab Secrets: `DB_HOST` (RDS endpoint), `DB_USER` = `ef_dashboard`, `DB_PASSWORD` (printed by `04_security.sql`).
+3. Run all cells. To show a refresh, change data in Workbench, then run the cells again.
 
-5. **Choose "Directly query your data", not SPICE.** The brief requires showing that a data change appears after a refresh. With direct query, QuickSight reads the database every time.
-6. Publish the analysis as a dashboard. Give each visual a title that states the question, with units (USD, mg/L, %, days) and the year.
-
-**Refresh demo (required by the brief):**
-1. Show the overdue count and the Chula Vista Plant 2025 status (IN_REVIEW).
-2. In Workbench (as admin), run:
-   ```sql
-   CALL sp_change_statement_status(24, 'APPROVED', 4);
-   CALL sp_change_statement_status(24, 'ISSUED', 1);
-   ```
-3. Refresh the dashboard. **Statements overdue drops from 3 to 2** and Chula Vista moves to "Late".
-
-**Screenshots:** the QuickSight data source (showing user ef_dashboard), each dashboard section, and before/after the refresh demo.
+**Screenshots:** each dashboard section, and before/after the refresh demo (see `evidence/`).
 
 ## 4. AWS users (optional, matches the sample report)
 
@@ -73,7 +47,7 @@ Those are AWS console users. Our database roles (`04_security.sql`) control what
 
 ## 5. After grading
 
-Delete `term-project-db` (and cancel QuickSight if you signed up) when the instructor says, so you aren't charged.
+Delete `term-project-db` when the instructor says, so you aren't charged.
 
 ## Note on foreign keys and table order
 
