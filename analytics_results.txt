@@ -1,0 +1,115 @@
++------------------------+--------------------+----------------+---------------+------------------------------+----------------+----------------+
+| client_name            | industry           | statement_year | surcharge_usd | facilities_missing_statement | prior_year_usd | yoy_change_pct |
++------------------------+--------------------+----------------+---------------+------------------------------+----------------+----------------+
+| Coastline Foods        | Food processing    |           2025 |     265954.52 |                            0 |      248772.21 |            6.9 |
+| Mesa Ridge Brewing     | Brewery            |           2025 |     250086.20 |                            0 |      222104.22 |           12.6 |
+| Bayview Dairy          | Dairy              |           2025 |     214727.88 |                            0 |      196213.60 |            9.4 |
+| Tri-City Meats         | Meat processing    |           2025 |     213913.00 |                            0 |      176451.00 |           21.2 |
+| Harbor Point Brewing   | Brewery            |           2025 |     153844.56 |                            0 |      128355.00 |           19.9 |
+| Golden Valley Creamery | Dairy              |           2025 |      96876.69 |                            0 |       95289.46 |            1.7 |
+| CleanCycle Laundry     | Commercial laundry |           2025 |      29543.07 |                            0 |       25638.76 |           15.2 |
+| Old Town Bakery        | Bakery             |           2025 |      16833.76 |                            0 |       14418.64 |           16.7 |
+| Pacific Linen Services | Commercial laundry |           2025 |       9910.67 |                            0 |        8374.62 |           18.3 |
+| Sunrise Tortilla Co.   | Food processing    |           2025 |          0.00 |                            1 |       51005.33 |         -100.0 |
+| Coastline Foods        | Food processing    |           2024 |     248772.21 |                            0 |           NULL |           NULL |
+| Mesa Ridge Brewing     | Brewery            |           2024 |     222104.22 |                            0 |           NULL |           NULL |
+| Bayview Dairy          | Dairy              |           2024 |     196213.60 |                            0 |           NULL |           NULL |
+| Tri-City Meats         | Meat processing    |           2024 |     176451.00 |                            0 |           NULL |           NULL |
+| Harbor Point Brewing   | Brewery            |           2024 |     128355.00 |                            0 |           NULL |           NULL |
+| Golden Valley Creamery | Dairy              |           2024 |      95289.46 |                            0 |           NULL |           NULL |
+| Sunrise Tortilla Co.   | Food processing    |           2024 |      51005.33 |                            0 |           NULL |           NULL |
+| CleanCycle Laundry     | Commercial laundry |           2024 |      25638.76 |                            0 |           NULL |           NULL |
+| Old Town Bakery        | Bakery             |           2024 |      14418.64 |                            0 |           NULL |           NULL |
+| Pacific Linen Services | Commercial laundry |           2024 |       8374.62 |                            0 |           NULL |           NULL |
++------------------------+--------------------+----------------+---------------+------------------------------+----------------+----------------+
++--------------------+----------------+-----------+----------+---------------+
+| industry           | statement_year | bod_usd   | tss_usd  | bod_share_pct |
++--------------------+----------------+-----------+----------+---------------+
+| Dairy              |           2025 | 279098.21 | 32506.36 |          89.6 |
+| Brewery            |           2025 | 346431.99 | 57498.77 |          85.8 |
+| Commercial laundry |           2025 |  32011.41 |  7442.33 |          81.1 |
+| Bakery             |           2025 |  12785.24 |  4048.52 |          75.9 |
+| Food processing    |           2025 | 182793.95 | 83160.57 |          68.7 |
+| Meat processing    |           2025 | 142186.50 | 71726.50 |          66.5 |
++--------------------+----------------+-----------+----------+---------------+
++---------------------+----------+----------+------------+
+| facility_name       | dec_2024 | dec_2025 | change_pct |
++---------------------+----------+----------+------------+
+| Otay Processing     |   1273.5 |   1448.9 |       13.8 |
+| Escondido Plant     |   1632.2 |   1730.3 |        6.0 |
+| Vista Creamery      |   1361.9 |   1439.1 |        5.7 |
+| Main Brewery        |   1985.4 |   2092.0 |        5.4 |
+| Taproom Kitchen     |    706.2 |    737.8 |        4.5 |
+| Kearny Mesa Laundry |    426.3 |    435.5 |        2.2 |
+| Production Plant    |   2197.8 |   2232.6 |        1.6 |
+| Chula Vista Plant   |   1668.2 |   1677.3 |        0.5 |
+| Old Town Bakery     |    777.9 |    751.1 |       -3.4 |
+| Barrio Plant        |    916.0 |    846.4 |       -7.6 |
+| Oceanside Laundry   |    406.6 |    345.1 |      -15.1 |
++---------------------+----------+----------+------------+
++---------------------+------------------------+----------------+---------------+------------------+----------------+
+| facility_name       | client_name            | statement_year | months_active | months_compliant | compliance_pct |
++---------------------+------------------------+----------------+---------------+------------------+----------------+
+| Oceanside Laundry   | Pacific Linen Services |           2025 |            12 |                0 |            0.0 |
+| Escondido Plant     | Bayview Dairy          |           2025 |            12 |               10 |           83.3 |
+| Chula Vista Plant   | Tri-City Meats         |           2025 |            12 |               11 |           91.7 |
+| Kearny Mesa Laundry | CleanCycle Laundry     |           2025 |            12 |               11 |           91.7 |
+| Old Town Bakery     | Old Town Bakery        |           2025 |            12 |               11 |           91.7 |
+| Otay Processing     | Coastline Foods        |           2025 |            12 |               11 |           91.7 |
+| Production Plant    | Mesa Ridge Brewing     |           2025 |            12 |               11 |           91.7 |
+| Taproom Kitchen     | Harbor Point Brewing   |           2025 |            12 |               11 |           91.7 |
+| Vista Creamery      | Golden Valley Creamery |           2025 |            12 |               11 |           91.7 |
+| Barrio Plant        | Sunrise Tortilla Co.   |           2025 |            12 |               12 |          100.0 |
+| Main Brewery        | Harbor Point Brewing   |           2025 |            12 |               12 |          100.0 |
+| San Marcos Kitchen  | Coastline Foods        |           2025 |             6 |                6 |          100.0 |
++---------------------+------------------------+----------------+---------------+------------------+----------------+
++----------------------------+---------+----------+--------------------+---------------+---------------+
+| lab_name                   | results | accepted | rejected_hold_time | rejected_cert | rejection_pct |
++----------------------------+---------+----------+--------------------+---------------+---------------+
+| Pacific Analytical         |      98 |       95 |                  1 |             2 |          3.06 |
+| Inland Water Testing       |     456 |      447 |                  9 |             0 |          1.97 |
+| Coastal Environmental Labs |     646 |      637 |                  9 |             0 |          1.39 |
++----------------------------+---------+----------+--------------------+---------------+---------------+
++----------------------------+---------+----------+----------+----------+------------+
+| lab_name                   | results | avg_days | p90_days | max_days | speed_rank |
++----------------------------+---------+----------+----------+----------+------------+
+| Coastal Environmental Labs |     646 |      5.5 |        9 |        9 |          1 |
+| Pacific Analytical         |      98 |      9.8 |       14 |       15 |          2 |
+| Inland Water Testing       |     456 |     11.3 |       17 |       18 |          3 |
++----------------------------+---------+----------+----------+----------+------------+
++----------------+------------+------------+
+| statement_year | timeliness | statements |
++----------------+------------+------------+
+|           2024 | Late       |          2 |
+|           2024 | On time    |         10 |
+|           2025 | Late       |          1 |
+|           2025 | On time    |          7 |
+|           2025 | Overdue    |          3 |
++----------------+------------+------------+
++------------------------+--------------------+-----------------+-------------------+----------------------+
+| client_name            | industry           | actual_2025_usd | at_2024_rates_usd | rate_change_cost_usd |
++------------------------+--------------------+-----------------+-------------------+----------------------+
+| Coastline Foods        | Food processing    |       265954.52 |         251895.26 |             14059.26 |
+| Mesa Ridge Brewing     | Brewery            |       250086.20 |         236484.49 |             13601.71 |
+| Bayview Dairy          | Dairy              |       214727.88 |         202773.35 |             11954.53 |
+| Tri-City Meats         | Meat processing    |       213913.00 |         203305.53 |             10607.47 |
+| Harbor Point Brewing   | Brewery            |       153844.56 |         145543.05 |              8301.51 |
+| Golden Valley Creamery | Dairy              |        96876.69 |          91387.58 |              5489.11 |
+| CleanCycle Laundry     | Commercial laundry |        29543.07 |          27863.25 |              1679.82 |
+| Old Town Bakery        | Bakery             |        16833.76 |          15999.46 |               834.30 |
+| Pacific Linen Services | Commercial laundry |         9910.67 |           9365.59 |               545.08 |
++------------------------+--------------------+-----------------+-------------------+----------------------+
++--------------------+--------------------+--------------------+-------------+---------------+---------------------+
+| surcharge_2025_usd | surcharge_2024_usd | statements_overdue | on_time_pct | rejection_pct | refreshed_at        |
++--------------------+--------------------+--------------------+-------------+---------------+---------------------+
+|         1251690.35 |         1166622.84 |                  3 |        85.0 |          1.75 | 2026-12-07 00:14:46 |
++--------------------+--------------------+--------------------+-------------+---------------+---------------------+
++--------------------------------------------------------------------------------+------------+------------+---------+
+| check_name                                                                     | via_view   | direct     | matches |
++--------------------------------------------------------------------------------+------------+------------+---------+
+| Q1 total 2025 = sum of current statements (computed directly)                  | 1251690.35 | 1251690.35 |       1 |
+| Q2 BOD + TSS dollars 2025 = Q1 total 2025                                      | 1251690.35 | 1251690.35 |       1 |
+| Q5 lab result counts = all non-superseded results                              |    1200.00 |    1200.00 |       1 |
+| Q8 actual 2025 = Q1 total 2025                                                 | 1251690.35 | 1251690.35 |       1 |
+| Q4 Oceanside 2025 compliant months (by hand: 1 sample/month vs 2 required = 0) |       0.00 |       0.00 |       1 |
++--------------------------------------------------------------------------------+------------+------------+---------+

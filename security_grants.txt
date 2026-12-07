@@ -1,0 +1,25 @@
+Grants for r_analyst@%
+GRANT USAGE ON *.* TO `r_analyst`@`%`
+GRANT SELECT ON `enviroflow`.* TO `r_analyst`@`%`
+GRANT INSERT, UPDATE ON `enviroflow`.`monthly_flow` TO `r_analyst`@`%`
+GRANT EXECUTE ON PROCEDURE `enviroflow`.`sp_add_lab_result` TO `r_analyst`@`%`
+GRANT EXECUTE ON PROCEDURE `enviroflow`.`sp_change_statement_status` TO `r_analyst`@`%`
+GRANT EXECUTE ON PROCEDURE `enviroflow`.`sp_generate_statement` TO `r_analyst`@`%`
+Grants for r_engineer@%
+GRANT USAGE ON *.* TO `r_engineer`@`%`
+GRANT SELECT ON `enviroflow`.* TO `r_engineer`@`%`
+GRANT EXECUTE ON PROCEDURE `enviroflow`.`sp_change_statement_status` TO `r_engineer`@`%`
+GRANT EXECUTE ON PROCEDURE `enviroflow`.`sp_generate_statement` TO `r_engineer`@`%`
+Grants for r_admin@%
+GRANT USAGE ON *.* TO `r_admin`@`%`
+GRANT SELECT ON `enviroflow`.* TO `r_admin`@`%`
+GRANT INSERT, UPDATE ON `enviroflow`.`agency` TO `r_admin`@`%`
+GRANT INSERT, UPDATE ON `enviroflow`.`client` TO `r_admin`@`%`
+GRANT INSERT, UPDATE ON `enviroflow`.`employee` TO `r_admin`@`%`
+GRANT INSERT, UPDATE ON `enviroflow`.`facility` TO `r_admin`@`%`
+GRANT INSERT, UPDATE ON `enviroflow`.`lab` TO `r_admin`@`%`
+GRANT INSERT, UPDATE ON `enviroflow`.`parameter` TO `r_admin`@`%`
+GRANT INSERT, UPDATE (`effective_to`) ON `enviroflow`.`surcharge_rate` TO `r_admin`@`%`
+Grants for r_dashboard@%
+GRANT USAGE ON *.* TO `r_dashboard`@`%`
+GRANT SELECT ON `enviroflow`.`v_statement_readiness` TO `r_dashboard`@`%`

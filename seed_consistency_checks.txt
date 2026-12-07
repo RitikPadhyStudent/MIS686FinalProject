@@ -1,0 +1,20 @@
+| check_name                         | problems |
++------------------------------------+----------+
+| results analyzed before collection |        0 |
+| results received before analysis   |        0 |
+| deduct greater than supply         |        0 |
+| results after permit expiry        |        0 |
+| accepted results from lapsed lab   |        0 |
+| statement total <> sum of lines    |        0 |
+| approved by the preparer           |        0 |
+| more than one issued per year      |        0 |
++------------------------------------+----------+
++--------------------------+-----------+
+| table_name               | row_count |
++--------------------------+-----------+
+| lab_result               |      1206 |
+| monthly_flow             |       281 |
+| statement                |        24 |
+| statement_line           |       576 |
+| statement_status_history |        93 |
++--------------------------+-----------+
