@@ -2,7 +2,7 @@
 make_seed.py - generates 03_seed_data.sql (synthetic data, repeatable).
 
 All names, permits and rates are fictional.
-Run:  python3 make_seed.py   ->  writes 03_seed_data.sql
+Run:  python3 scripts/make_seed.py   ->  writes sql/03_seed_data.sql
 
 The SQL file loads data the way the business would: reference data by
 INSERT, lab results through sp_add_lab_result (so QA status is decided by
@@ -83,6 +83,8 @@ labs = [  # name, cert, expires
     ("Inland Water Testing", "ELAP-3302", "2027-12-31"),
 ]
 # facility id -> lab id; facility 6 (Escondido) used the lab whose certificate lapsed
+# days from analysis to report, by lab (labs differ in turnaround)
+LAB_DAYS = {1: (2, 6), 2: (5, 12), 3: (4, 15)}
 fac_lab = {1: 1, 2: 1, 3: 3, 4: 1, 5: 1, 6: 2, 7: 3, 8: 3, 9: 1, 10: 3, 11: 1, 12: 3}
 
 w("-- =====================================================================")
@@ -161,7 +163,7 @@ for fid, f in enumerate(facilities, start=1):
             tss_hours = random.uniform(6, 72)
             analyzed_bod = collected + timedelta(hours=bod_hours)
             analyzed_tss = collected + timedelta(hours=tss_hours)
-            received = (max(analyzed_bod, analyzed_tss) + timedelta(days=random.randint(3, 10))).date()
+            received = (max(analyzed_bod, analyzed_tss) + timedelta(days=random.randint(*LAB_DAYS[lab]))).date()
             season_c = 1 + 0.15 * (SEASON[m.month - 1] - 1)
             bod = round(bod0 * (1 + growth) ** yr_i * season_c * random.uniform(0.75, 1.25), 1)
             tss = round(tss0 * (1 + growth) ** yr_i * season_c * random.uniform(0.75, 1.25), 1)
@@ -301,6 +303,6 @@ UNION ALL SELECT 'statement_line', COUNT(*) FROM statement_line
 UNION ALL SELECT 'statement_status_history', COUNT(*) FROM statement_status_history;""")
 
 
-open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sql", "03_seed_data.sql"), "w").write("\n".join(out) + "\n")
+open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "code", "03_seed_data.sql"), "w").write("\n".join(out) + "\n")
 print("wrote 03_seed_data.sql:", len(out), "lines;",
       len(calls_2024) + len(calls_2025), "result calls;", len(flows), "flow rows")
