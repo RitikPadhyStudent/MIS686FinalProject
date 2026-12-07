@@ -2,7 +2,7 @@
 make_seed.py - generates 03_seed_data.sql (synthetic data, repeatable).
 
 All names, permits and rates are fictional.
-Run:  python3 scripts/make_seed.py   ->  writes sql/03_seed_data.sql
+Run:  python3 code/make_seed.py   ->  writes code/03_seed_data.sql
 
 The SQL file loads data the way the business would: reference data by
 INSERT, lab results through sp_add_lab_result (so QA status is decided by
@@ -303,6 +303,6 @@ UNION ALL SELECT 'statement_line', COUNT(*) FROM statement_line
 UNION ALL SELECT 'statement_status_history', COUNT(*) FROM statement_status_history;""")
 
 
-open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "code", "03_seed_data.sql"), "w").write("\n".join(out) + "\n")
+open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "03_seed_data.sql"), "w").write("\n".join(out) + "\n")
 print("wrote 03_seed_data.sql:", len(out), "lines;",
       len(calls_2024) + len(calls_2025), "result calls;", len(flows), "flow rows")

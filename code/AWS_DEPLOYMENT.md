@@ -17,10 +17,10 @@ Open the **AWS Term Project** connection from the checklist's Step 5 (Hostname =
 
 | Order | File | Check |
 | --- | --- | --- |
-| 1 | `sql/00_build_all.sql` | Consistency checks all 0 |
-| 2 | `sql/04_security.sql` | Copy the 4 generated passwords somewhere private |
-| 3 | `sql/07_analytics.sql` | The verification checks at the end all show `matches = 1` |
-| 4 | `sql/05_tests.sql` (optional, for evidence) | 35 passed, 0 failed |
+| 1 | `code/00_build_all.sql` | Consistency checks all 0 |
+| 2 | `code/04_security.sql` | Copy the 4 generated passwords somewhere private |
+| 3 | `code/07_analytics.sql` | The verification checks at the end all show `matches = 1` |
+| 4 | `code/05_tests.sql` (optional, for evidence) | 35 passed, 0 failed |
 
 Run 05 last, or on a separate copy. It adds TEST rows (the analytics views exclude them) and changes some statuses. To get a clean database back, rerun steps 1–3.
 

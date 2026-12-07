@@ -18,17 +18,16 @@ A MySQL database that turns industrial clients' lab results and water bills into
 
 | Folder | Contents |
 | --- | --- |
-| `code/` | SQL scripts, numbered in run order |
+| `code/` | SQL scripts in run order, `06_security_tests.sh` (optional login tests), `make_seed.py` (made the seed data), `AWS_DEPLOYMENT.md` |
 | `dashboard/` | `Enviroflow_Dashboard.ipynb` (Colab notebook), `dashboard.html` (exported dashboard), `.env.example` |
 | `design/` | EER diagram, data dictionary, business-rule matrix |
-| `evidence/` | Screenshots from AWS: build, security, analytics checks, tests, EXPLAIN, dashboard before and after refresh |
+| `evidence/` | Screenshots from AWS (build, security, analytics, tests, EXPLAIN, dashboard before and after refresh) and text outputs in `results/` |
 | `presentation/` | Slides for the client review |
 | `report/` | Final report |
-| `reference/` | Earlier test and analytics outputs, helper scripts, AWS deployment notes |
 
 ## Setup, in order
 
-1. **Create the database on AWS RDS** following the class checklist (MySQL, Free tier, public access, inbound rule on port 3306, custom parameter group attached). Details: `reference/docs/AWS_DEPLOYMENT.md`.
+1. **Create the database on AWS RDS** following the class checklist (MySQL, Free tier, public access, inbound rule on port 3306, custom parameter group attached). Details: `code/AWS_DEPLOYMENT.md`.
 2. **Connect with MySQL Workbench** as `admin` to the RDS endpoint.
 3. **Run the scripts in `code/` in this order:**
 
